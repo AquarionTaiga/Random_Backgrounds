@@ -1,0 +1,32 @@
+{
+  "title": "Random Backgrounds",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose a dashboard",
+        "data": {
+          "dashboard": "Dashboard",
+          "folder": "Image folder relative to www",
+          "interval": "Rotation interval in minutes (0 = manual)",
+          "enabled": "Enable backgrounds"
+        }
+      }
+    },
+    "abort": {
+      "no_dashboards": "No Home Assistant dashboards were found.",
+      "already_configured": "This dashboard is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dashboard backgrounds",
+        "data": {
+          "folder": "Image folder relative to www",
+          "interval": "Rotation interval in minutes (0 = manual)",
+          "enabled": "Enable backgrounds"
+        }
+      }
+    }
+  }
+}

@@ -2,57 +2,27 @@
 
 [Français](README.fr.md)
 
-Use a folder of images or videos as rotating backgrounds for any Home Assistant
-dashboard view. Each browser chooses its own background. The card changes it
-without reloading the page.
+Enable rotating backgrounds for selected dashboards. Each dashboard keeps its
+current background across tabs, with a floating button for manual changes.
+Each browser draws independently. Newly added files join the next draw.
 
-The **Changer le fond** button picks a different background when the folder has
-at least two files. **Pause** stops automatic rotation on that screen while
-leaving the manual button available.
+## Install or update
 
-## Installation
+1. Copy the entire `custom_components/fonds_aleatoires` folder next to the
+   other Home Assistant custom integrations, including `dashboard.js` and
+   `translations`.
+2. If upgrading, remove the old `/local/fonds-aleatoires-card.js` resource
+   from **Settings → Dashboards → Resources**, and remove any old test card.
+   An existing `fonds_aleatoires:` YAML entry can stay.
+3. Restart Home Assistant and refresh the browser.
+4. Open **Settings → Devices & services → Add integration → Fonds aléatoires**.
+   Choose a dashboard and enter your media folder relative to `www`, for
+   example `Pictures/backgrounds`. Set the interval, or use 0 for manual
+   changes after the initial draw. Open the dashboard to try the button.
 
-1. Copy the contents of the project's `custom_components` and `www` folders
-   into the corresponding folders next to your Home Assistant
-   `configuration.yaml`.
-2. Add the following entry at the top level of `configuration.yaml`, validate
-   your configuration, and restart Home Assistant.
+Use **Configure** to edit each dashboard's options. Add another integration
+entry to enable a different dashboard. For a first test, choose a dashboard
+without Animated Background enabled.
 
-   ```yaml
-   fonds_aleatoires:
-   ```
-
-3. Under **Settings → Dashboards → Resources**, register
-   `/local/fonds-aleatoires-card.js?v=1.0.0` as a **JavaScript module**.
-4. Create `www/fonds-aleatoires/salon/` and put your media files there.
-   Use files you intend to serve through Home Assistant's `/local/` URL.
-5. Add a **Manual** card to the dashboard view of your choice.
-
-   ```yaml
-   type: custom:fonds-aleatoires-card
-   collection: salon
-   interval_minutes: 15
-   ```
-
-Use one card per view. If the view already uses Animated Background, disable
-that view's existing animated background to avoid overlapping backgrounds.
-
-## Managing backgrounds
-
-Add or remove files directly in the collection folder. The card rescans the
-folder on each automatic or manual draw. Changing the folder contents requires
-no YAML edits or Home Assistant restart.
-
-Create separate folders for different views and set `collection` to the folder
-name. Folder names accept ASCII letters, numbers, hyphens, and underscores,
-and must start with a letter or number. Files must be directly in the folder.
-File names may contain spaces and accented characters.
-
-Supported media formats depend on your browser. The card accepts JPG, PNG,
-WebP, AVIF, GIF, MP4, and WebM files. Videos are muted and loop. Set
-`interval_minutes: 0` to keep the initial random draw and manual button without
-automatic rotation.
-
-The card uses Lovelace's view background component to display media behind the
-cards. Verify the rendering on your Home Assistant instance before relying on
-it as your only background.
+JPG, PNG, WebP, AVIF, GIF, MP4 and WebM files can be used, subject to browser
+support. Put at least two files directly in the folder to test rotation.

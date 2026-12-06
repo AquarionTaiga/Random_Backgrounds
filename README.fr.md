@@ -2,53 +2,29 @@
 
 [English](README.md)
 
-Cette carte change le fond de la vue sans recharger la page. Chaque navigateur
-effectue ses propres tirages. Le bouton **Changer le fond** évite le fond courant
-quand le dossier contient au moins deux fichiers. **Pause** arrête la rotation
-automatique sur ton écran et le bouton de changement reste disponible.
+Active la rotation sur les tableaux de bord de ton choix. Chaque tableau
+conserve le même fond en cours dans tous ses onglets, avec un bouton flottant
+pour le changer. Chaque navigateur effectue ses propres tirages. Les nouveaux
+fichiers rejoignent la liste au prochain tirage.
 
-## Installation
+## Installer ou mettre à jour
 
-1. Fusionne les dossiers `custom_components` et `www` de l’archive avec ceux de
-   Home Assistant, à côté de `configuration.yaml`.
-2. Ajoute cette ligne à la racine de `configuration.yaml`, vérifie la
-   configuration et redémarre Home Assistant.
+1. Copie le dossier complet `custom_components/fonds_aleatoires` à côté des
+   autres intégrations personnalisées, avec `dashboard.js` et `translations`.
+2. Si tu fais une mise à jour, retire l’ancienne ressource
+   `/local/fonds-aleatoires-card.js` dans **Paramètres → Tableaux de bord →
+   Ressources** et retire l’ancienne carte de test. La ligne
+   `fonds_aleatoires:` peut rester dans ton YAML.
+3. Redémarre Home Assistant et actualise le navigateur.
+4. Ouvre **Paramètres → Appareils et services → Ajouter une intégration →
+   Fonds aléatoires**. Choisis ton tableau de bord et saisis le dossier des
+   fonds à partir de `www`, par exemple `Pictures/backgrounds`. Règle
+   l’intervalle ou indique 0 pour les changements manuels après le premier
+   tirage. Ouvre le tableau pour essayer le bouton.
 
-   ```yaml
-   fonds_aleatoires:
-   ```
+Utilise **Configurer** pour modifier les réglages. Ajoute une autre entrée
+de l’intégration pour activer un deuxième tableau. Pour le premier essai,
+choisis un tableau de bord sans Animated Background actif.
 
-3. Dans **Paramètres → Tableaux de bord → Ressources**, ajoute
-   `/local/fonds-aleatoires-card.js?v=1.0.0` en tant que **module JavaScript**.
-4. Dépose tes images dans `www/fonds-aleatoires/salon/` (crée les dossiers).
-   Utilise uniquement des médias que tu souhaites servir via `/local/`.
-5. Dans la vue de ton choix, ajoute une carte **Manuelle** avec ce YAML.
-
-   ```yaml
-   type: custom:fonds-aleatoires-card
-   collection: salon
-   interval_minutes: 15
-   ```
-
-Ajoute une seule carte par vue. Si cette vue utilise déjà Animated Background,
-désactive son fond pour cette vue pour éviter que les deux extensions se
-superposent. Tu peux conserver Animated Background ailleurs.
-
-## Ajouter des fonds
-
-Dépose ou retire des fichiers dans le dossier. La carte relit le dossier à
-chaque tirage automatique ou manuel. Tu n’as pas à modifier le YAML ou
-redémarrer quand tu changes son contenu.
-
-Tu peux créer d’autres dossiers comme `chambre` et renseigner leur nom avec
-`collection` sur les vues de ton choix. Utilise des lettres ASCII, des chiffres,
-des tirets ou des underscores dans le nom du dossier. Les fichiers doivent
-être directement dans le dossier, et peuvent contenir des espaces ou accents.
-
-Formats pris en charge selon le navigateur : JPG, PNG, WebP, AVIF, GIF, MP4, WebM.
-Les vidéos sont muettes et en boucle. Utilise `interval_minutes: 0` pour garder
-le tirage initial et le bouton manuel.
-
-Cette version utilise le composant de fond de Lovelace pour afficher les médias
-derrière les cartes. Elle demande une vérification sur ton instance avant de
-désactiver définitivement l’ancien fond.
+Formats selon le navigateur : JPG, PNG, WebP, AVIF, GIF, MP4 et WebM. Mets au
+moins deux fichiers directement dans le dossier pour tester la rotation.

@@ -1,0 +1,32 @@
+{
+  "title": "Fonds aléatoires",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choisir un tableau de bord",
+        "data": {
+          "dashboard": "Tableau de bord",
+          "folder": "Dossier des images, à partir de www",
+          "interval": "Intervalle en minutes (0 = manuel)",
+          "enabled": "Activer les fonds"
+        }
+      }
+    },
+    "abort": {
+      "no_dashboards": "Aucun tableau de bord Home Assistant trouvé.",
+      "already_configured": "Ce tableau de bord est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Régler les fonds du tableau de bord",
+        "data": {
+          "folder": "Dossier des images, à partir de www",
+          "interval": "Intervalle en minutes (0 = manuel)",
+          "enabled": "Activer les fonds"
+        }
+      }
+    }
+  }
+}
