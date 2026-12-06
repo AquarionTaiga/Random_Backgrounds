@@ -1,0 +1,15 @@
+# Fichiers générés par Python
+__pycache__/
+*.py[cod]
+
+# Médias et configuration de l'instance Home Assistant
+/www/fonds-aleatoires/
+.storage/
+configuration.yaml
+secrets.yaml
+
+# Fichiers locaux des éditeurs et des systèmes
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

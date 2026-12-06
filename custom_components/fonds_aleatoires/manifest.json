@@ -1,0 +1,9 @@
+{
+  "domain": "fonds_aleatoires",
+  "name": "Fonds aléatoires",
+  "version": "1.0.0",
+  "dependencies": [
+    "websocket_api"
+  ],
+  "iot_class": "local_polling"
+}
